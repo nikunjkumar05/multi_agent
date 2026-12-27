@@ -156,7 +156,8 @@ async def test_budget_exhausted_triggers_degradation():
     with patch("agent.nodes.executor.create_llm", return_value=executor_llm), \
          patch("agent.nodes.planner.create_llm", return_value=planner_llm), \
          patch("agent.nodes.validator.create_llm", return_value=validator_llm), \
-         patch("agent.nodes.judge.create_llm", return_value=executor_llm):
+         patch("agent.nodes.judge.create_llm", return_value=executor_llm), \
+         patch("agent.topologies.ensemble.create_llm", return_value=executor_llm):
 
         result = await run_task(
             task="What is 2+2?",
@@ -190,7 +191,8 @@ async def test_degradation_chain_ensemble_to_single():
     with patch("agent.nodes.executor.create_llm", return_value=executor_llm), \
          patch("agent.nodes.planner.create_llm", return_value=planner_llm), \
          patch("agent.nodes.validator.create_llm", return_value=validator_llm), \
-         patch("agent.nodes.judge.create_llm", return_value=executor_llm):
+         patch("agent.nodes.judge.create_llm", return_value=executor_llm), \
+         patch("agent.topologies.ensemble.create_llm", return_value=executor_llm):
 
         result = await run_task(
             task="What is 2+2?",
@@ -243,7 +245,8 @@ async def test_budget_gate_interrupts_and_projects():
     with patch("agent.nodes.executor.create_llm", return_value=executor_llm), \
          patch("agent.nodes.planner.create_llm", return_value=planner_llm), \
          patch("agent.nodes.validator.create_llm", return_value=validator_llm), \
-         patch("agent.nodes.judge.create_llm", return_value=executor_llm):
+         patch("agent.nodes.judge.create_llm", return_value=executor_llm), \
+         patch("agent.topologies.ensemble.create_llm", return_value=executor_llm):
 
         result = await run_task_with_degradation(
             graph=graph,
@@ -285,7 +288,8 @@ async def test_single_topology_no_degradation():
     with patch("agent.nodes.executor.create_llm", return_value=executor_llm), \
          patch("agent.nodes.planner.create_llm", return_value=planner_llm), \
          patch("agent.nodes.validator.create_llm", return_value=validator_llm), \
-         patch("agent.nodes.judge.create_llm", return_value=executor_llm):
+         patch("agent.nodes.judge.create_llm", return_value=executor_llm), \
+         patch("agent.topologies.ensemble.create_llm", return_value=executor_llm):
 
         result = await run_task(
             task="What is 2+2?",

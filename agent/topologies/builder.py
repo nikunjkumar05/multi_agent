@@ -63,4 +63,8 @@ def compile_graph(topology: str) -> StateGraph:
     if builder_fn is None:
         builder_fn = build_single_graph
     graph = builder_fn()
-    return graph.compile(checkpointer=checkpointer)
+    # Use the accessor (not the raw global) so graphs compiled before any
+    # explicit init still get the lazily-created MemorySaver.  Reading the
+    # bare global produced checkpointer-less graphs whose update_state()
+    # calls failed with "No checkpointer set" depending on test order.
+    return graph.compile(checkpointer=get_checkpointer())
